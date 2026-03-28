@@ -6,7 +6,9 @@ const generateFlashcards = async (documentId, options) => {
         const response = await axiosInstance.post(API_PATHS.AI.GENERATE_FLASHCARDS, { documentId, ...options });
         return response.data;
     } catch (error) {
-        throw error.response?.data || { message: 'Failed to generate flashcards' };
+        throw new Error(
+            error.response?.data?.message || "Failed to generate flashcards"
+        );
     }
 };
 
